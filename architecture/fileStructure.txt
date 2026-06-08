@@ -1,0 +1,37 @@
+com.somal.youtubeaid/
+│
+├── YoutubeaidApplication.java               # Application entry point
+│
+├── config/                                  # Framework & AI Configurations
+│   ├── LangChain4jConfig.java               # LLM, VectorStore, and ChatClient beans
+│   └── SecurityConfig.java                  # API rate limiting & security filters
+│
+├── controller/                              # Exposed API Layers (REST Endpoints)
+│   ├── AssessmentController.java            # Replaces orchestrationController/restController
+│   └── IngestionController.java             # Endpoint to manually trigger PDF/PYQ uploads
+│
+├── model/                                   # Domain Records, DTOs, and Schemas
+│   ├── dto/
+│   │   ├── StudyRequest.java                # Incoming user payload
+│   │   └── ExamPrepResponse.java            # Outbound structured AI JSON response
+│   └── entity/
+│       └── QuizQuestion.java                # Inner schema for structured quiz data
+│       └──
+│
+├── agent/                                   # AI Agents & High-Level Declarative Services
+│   ├── StudentOrchestratorAgent.java        # The Main @AiService Interface
+│   └── QuestionRetrieverAgent.java          # RAG Retrieval Component
+│
+├── service/                                 # Third-Party Infrastructure Integrations
+│   ├── YoutubeExtractorService.java         # Video/Transcript scraping logic
+│   └── VectorStoreService.java              # Managing metadata, ingestion, and chunking
+│
+├── guardrail/                               # Validation & Safety Layer
+│   ├── InputGuardrail.java                  # Prompt injection & PII filters
+│   └── OutputGuardrail.java                 # Hallucination & data verification filters
+│
+└── exception/                               # Global Enterprise Error Management
+    ├── GlobalExceptionHandler.java          # Catches AI errors gracefully
+    └── exceptions/
+        ├── GuardrailViolationException.java
+        └── PromptInjectionException.java
